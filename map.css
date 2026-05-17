@@ -3,5 +3,62 @@
     min-height: 70vh;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
-    position: relative; /* needed for the SVG overlay we'll add in Step 3 */
+    position: relative;  /* needed so the SVG can position absolutely against it */
+}
+ 
+/* SVG Overlay */
+#map svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;  /* draw above the Mapbox canvas */
+    pointer-events: none;
+}
+
+/* Station markers  */
+/* Shared color logic as well from Step 6*/
+#map svg circle,
+.legend > div {
+    --color-departures: steelblue;
+    --color-arrivals: darkorange;
+    --color: color-mix(
+        in oklch,
+        var(--color-departures) calc(100% * var(--departure-ratio)),
+        var(--color-arrivals)
+    );
+}
+
+#map svg circle {
+    fill: var(--color);
+    fill-opacity: 0.6;
+    stroke: white;
+    stroke-width: 1;
+    pointer-events: auto;
+}
+
+/* Step 6.2*/
+.legend {
+    display: flex;
+    gap: 1px; /* tiny gap so colors don't visually touch */
+    margin-block: 1em;
+}
+
+.legend > div {
+    flex: 1;  /* equal-width swatches */
+    background-color: var(--color);
+    color: white;
+    padding: 0.6em 1.2em;      /* more horizontal than vertical for visual balance */
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* Lean the end labels outward so they "point" toward their meaning */
+.legend > div:first-child {
+    text-align: left;
+}
+
+.legend > div:last-child {
+    text-align: right;
 }

@@ -8,3 +8,30 @@ body {
     margin: auto;
     padding: 1em;
 }
+/* Addition from Step 5*/
+header {
+    display: flex;
+    gap: 1em;
+    align-items: baseline;
+}
+
+header label {
+    margin-left: auto;
+    display: block;
+}
+
+header label time,
+header label em {
+    display: block;
+    min-width: 5em;
+}
+
+/* Hide the <time> element when it's empty (i.e., slider at -1) ANNOYING FEATURE*/
+header label time:empty {
+    display: none;
+}
+
+header label em {
+    font-style: italic;
+    color: gray;
+}
